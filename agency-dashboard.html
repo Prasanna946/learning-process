@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>30-Day Agency Skill Development & Progress Tracker</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-secondary: #f7f8fa;
+    --bg-tertiary: #f0f2f5;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --text-tertiary: #9ca3af;
+    --border: rgba(0,0,0,0.08);
+    --border-md: rgba(0,0,0,0.12);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --blue-mid: #378ADD;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Layout */
+  .page { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* Header */
+  .page-header {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 2rem 2rem 1.75rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .page-title { font-size: 22px; font-weight: 600; color: var(--text-primary); margin-bottom: 5px; }
+  .page-sub { font-size: 13px; color: var(--text-secondary); }
+  .header-badge {
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 99px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Section */
+  .section { margin-bottom: 1.75rem; }
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-left: 2px;
+  }
+
+  /* Card base */
+  .card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+  }
+
+  /* Service cards */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .service-card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: .85rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .service-icon {
+    width: 32px; height: 32px;
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; flex-shrink: 0;
+  }
+  .service-name { font-size: 12px; font-weight: 500; color: var(--text-primary); line-height: 1.3; }
+
+  /* Team cards */
+  .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .team-card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+  }
+  .team-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 14px;
+    margin-bottom: .75rem;
+  }
+  .team-name { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+  .team-role { font-size: 12px; color: var(--text-secondary); margin-bottom: .75rem; }
+  .team-services { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .team-services li { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+
+  /* Timeline */
+  .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .timeline-block { border-radius: var(--radius-lg); padding: 1rem; text-align: center; }
+  .timeline-days { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .timeline-label { font-size: 12px; }
+
+  /* Person section */
+  .person-section {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .person-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .person-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 13px;
+  }
+  .person-name { font-size: 16px; font-weight: 600; color: var(--text-primary); }
+  .person-role-tag { font-size: 11px; padding: 2px 8px; border-radius: 99px; display: inline-block; margin-top: 2px; }
+
+  /* Skill cards */
+  .skill-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .skill-card {
+    background: var(--bg-secondary);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem;
+  }
+  .skill-title {
+    font-size: 13px; font-weight: 600; color: var(--text-primary);
+    display: flex; align-items: center; gap: 7px;
+    margin-bottom: 3px;
+  }
+  .skill-count { font-size: 11px; color: var(--text-secondary); margin-bottom: .7rem; }
+  .progress-bar-wrap {
+    background: var(--bg-tertiary);
+    border-radius: 99px; height: 4px;
+    margin-bottom: 1rem; overflow: hidden;
+  }
+  .progress-bar-fill { height: 100%; border-radius: 99px; transition: width .4s ease; }
+
+  /* Task list */
+  .week-block { margin-bottom: .7rem; }
+  .week-label {
+    font-size: 10px; font-weight: 600; color: var(--text-tertiary);
+    margin-bottom: 4px; text-transform: uppercase; letter-spacing: .06em;
+  }
+  .task-item {
+    display: flex; align-items: center; gap: 7px;
+    padding: 3px 0; cursor: pointer; user-select: none;
+  }
+  .task-item:hover .task-text { color: var(--text-primary); }
+  .task-cb {
+    width: 14px; height: 14px;
+    border: 0.5px solid var(--border-md);
+    border-radius: 3px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .2s; background: var(--bg);
+  }
+  .task-cb.done { border-color: transparent; }
+  .task-text { font-size: 12px; color: var(--text-secondary); transition: color .2s; }
+  .task-text.done { color: var(--text-tertiary); text-decoration: line-through; }
+
+  /* Master dashboard */
+  .master-card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+  }
+  .master-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.25rem; }
+  .metric-card {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    padding: .9rem 1rem;
+  }
+  .metric-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+  .metric-value { font-size: 24px; font-weight: 600; color: var(--text-primary); }
+
+  /* Readiness */
+  .readiness-wrap { margin-bottom: 1.25rem; }
+  .readiness-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+  .readiness-bar-wrap { background: var(--bg-tertiary); border-radius: 99px; height: 7px; overflow: hidden; margin-bottom: 1rem; }
+  .readiness-bar-fill { height: 100%; border-radius: 99px; transition: width .5s ease; background: linear-gradient(90deg, #378ADD, #185FA5); }
+  .week-progress-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .week-prog {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    padding: .6rem .8rem;
+  }
+  .week-prog-label { font-size: 10px; color: var(--text-tertiary); margin-bottom: 3px; text-transform: uppercase; letter-spacing: .05em; }
+  .week-prog-val { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+  .week-prog-bar { background: var(--bg-tertiary); border-radius: 99px; height: 3px; margin-top: 5px; overflow: hidden; }
+  .week-prog-bar-fill { height: 100%; border-radius: 99px; background: var(--blue-mid); transition: width .4s; }
+
+  /* Countdown */
+  .countdown-row {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: .9rem 1.1rem;
+    margin-top: 1rem;
+  }
+  .countdown-icon { font-size: 20px; color: var(--text-secondary); }
+  .countdown-label { font-size: 12px; color: var(--text-secondary); }
+  .countdown-val { font-size: 18px; font-weight: 600; color: var(--text-primary); }
+
+  /* Goal */
+  .goal-card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 2rem 2rem;
+    text-align: center;
+  }
+  .goal-icon { font-size: 24px; color: var(--blue-mid); margin-bottom: .75rem; }
+  .goal-text {
+    font-size: 14px; color: var(--text-secondary);
+    line-height: 1.75; max-width: 620px; margin: 0 auto;
+  }
+
+  /* Divider */
+  .divider { height: 0.5px; background: var(--border); margin: 1.75rem 0; }
+
+  @media (max-width: 600px) {
+    .team-grid { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 1fr; }
+    .week-progress-row { grid-template-columns: repeat(2, 1fr); }
+    .page-header { flex-direction: column; }
+    .skill-cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <div class="page-title">30-Day Agency Skill Development & Progress Tracker</div>
+      <div class="page-sub">Service Responsibilities, Learning Roadmap, and Daily Progress Tracking</div>
+    </div>
+    <div class="header-badge"><i class="ti ti-rocket" style="vertical-align:-1px"></i> 30 Days</div>
+  </div>
+
+  <!-- Services -->
+  <div class="section">
+    <div class="section-label">Our services</div>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon" style="background:#E6F1FB"><i class="ti ti-code" style="color:#185FA5"></i></div><div class="service-name">Website & App Development</div></div>
+      <div class="service-card"><div class="service-icon" style="background:#FAECE7"><i class="ti ti-video" style="color:#993C1D"></i></div><div class="service-name">Video Editing</div></div>
+      <div class="service-card"><div class="service-icon" style="background:#FAEEDA"><i class="ti ti-camera" style="color:#854F0B"></i></div><div class="service-name">Content Creation</div></div>
+      <div class="service-card"><div class="service-icon" style="background:#FBEAF0"><i class="ti ti-speakerphone" style="color:#993556"></i></div><div class="service-name">Ads Marketing</div></div>
+      <div class="service-card"><div class="service-icon" style="background:#EEEDFE"><i class="ti ti-palette" style="color:#534AB7"></i></div><div class="service-name">Graphic Design</div></div>
+      <div class="service-card"><div class="service-icon" style="background:#EAF3DE"><i class="ti ti-chart-bar" style="color:#3B6D11"></i></div><div class="service-name">Business Analytics (Sales)</div></div>
+    </div>
+  </div>
+
+  <!-- Team Ownership -->
+  <div class="section">
+    <div class="section-label">Team ownership</div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar" style="background:#E6F1FB;color:#0C447C">PR</div>
+        <div class="team-name">Prasanna</div>
+        <div class="team-role">Growth & Technology</div>
+        <ul class="team-services">
+          <li><i class="ti ti-check" style="color:#185FA5;font-size:13px"></i>Website & App Development</li>
+          <li><i class="ti ti-check" style="color:#185FA5;font-size:13px"></i>Ads Marketing</li>
+          <li><i class="ti ti-check" style="color:#185FA5;font-size:13px"></i>Graphic Design</li>
+        </ul>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#FAECE7;color:#712B13">DE</div>
+        <div class="team-name">Deepak</div>
+        <div class="team-role">Media & Operations</div>
+        <ul class="team-services">
+          <li><i class="ti ti-check" style="color:#D85A30;font-size:13px"></i>Video Editing</li>
+          <li><i class="ti ti-check" style="color:#D85A30;font-size:13px"></i>Content Creation</li>
+          <li><i class="ti ti-check" style="color:#D85A30;font-size:13px"></i>Business Analytics (Sales)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Roadmap -->
+  <div class="section">
+    <div class="section-label">30-day learning roadmap</div>
+    <div class="timeline">
+      <div class="timeline-block" style="background:#E6F1FB">
+        <div class="timeline-days" style="color:#0C447C">Day 1–10</div>
+        <div class="timeline-label" style="color:#185FA5">Foundation</div>
+      </div>
+      <div class="timeline-block" style="background:#FAEEDA">
+        <div class="timeline-days" style="color:#633806">Day 11–20</div>
+        <div class="timeline-label" style="color:#854F0B">Intermediate</div>
+      </div>
+      <div class="timeline-block" style="background:#EAF3DE">
+        <div class="timeline-days" style="color:#27500A">Day 21–30</div>
+        <div class="timeline-label" style="color:#3B6D11">Advanced & Client Project</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Prasanna -->
+  <div class="person-section">
+    <div class="person-header">
+      <div class="person-avatar" style="background:#E6F1FB;color:#0C447C">PR</div>
+      <div>
+        <div class="person-name">Prasanna</div>
+        <span class="person-role-tag" style="background:#E6F1FB;color:#0C447C">Growth & Technology</span>
+      </div>
+    </div>
+    <div class="skill-cards-grid" id="prasanna-cards"></div>
+  </div>
+
+  <!-- Deepak -->
+  <div class="person-section">
+    <div class="person-header">
+      <div class="person-avatar" style="background:#FAECE7;color:#712B13">DE</div>
+      <div>
+        <div class="person-name">Deepak</div>
+        <span class="person-role-tag" style="background:#FAECE7;color:#712B13">Media & Operations</span>
+      </div>
+    </div>
+    <div class="skill-cards-grid" id="deepak-cards"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Master Dashboard -->
+  <div class="section">
+    <div class="section-label">Master dashboard</div>
+    <div class="master-card">
+      <div class="master-grid">
+        <div class="metric-card"><div class="metric-label">Total tasks</div><div class="metric-value">96</div></div>
+        <div class="metric-card"><div class="metric-label">Completed</div><div class="metric-value" id="m-done" style="color:#185FA5">0</div></div>
+        <div class="metric-card"><div class="metric-label">Remaining</div><div class="metric-value" id="m-rem">96</div></div>
+        <div class="metric-card"><div class="metric-label">Agency readiness</div><div class="metric-value" id="m-score">0%</div></div>
+      </div>
+
+      <div class="readiness-wrap">
+        <div class="readiness-header">
+          <span>Agency readiness score</span>
+          <span id="readiness-pct" style="font-weight:600;color:var(--text-primary)">0%</span>
+        </div>
+        <div class="readiness-bar-wrap"><div class="readiness-bar-fill" id="readiness-bar" style="width:0%"></div></div>
+        <div class="week-progress-row" id="week-progress-row">
+          <div class="week-prog"><div class="week-prog-label">Week 1</div><div class="week-prog-val" id="wp1">0%</div><div class="week-prog-bar"><div class="week-prog-bar-fill" id="wpb1" style="width:0%"></div></div></div>
+          <div class="week-prog"><div class="week-prog-label">Week 2</div><div class="week-prog-val" id="wp2">0%</div><div class="week-prog-bar"><div class="week-prog-bar-fill" id="wpb2" style="width:0%"></div></div></div>
+          <div class="week-prog"><div class="week-prog-label">Week 3</div><div class="week-prog-val" id="wp3">0%</div><div class="week-prog-bar"><div class="week-prog-bar-fill" id="wpb3" style="width:0%"></div></div></div>
+          <div class="week-prog"><div class="week-prog-label">Week 4</div><div class="week-prog-val" id="wp4">0%</div><div class="week-prog-bar"><div class="week-prog-bar-fill" id="wpb4" style="width:0%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="countdown-row">
+        <i class="ti ti-calendar-event countdown-icon"></i>
+        <div>
+          <div class="countdown-label">30-day countdown</div>
+          <div class="countdown-val" id="countdown-val">30 days remaining</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Final Goal -->
+  <div class="goal-card">
+    <div class="goal-icon"><i class="ti ti-rocket"></i></div>
+    <div class="goal-text">By Day 30, Prasanna and Deepak will be capable of delivering all six agency services professionally, handling real client projects, and operating a scalable digital agency.</div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+const SKILLS = {
+  prasanna: [
+    { title: "Website & App Dev", icon: "ti-code", color: "#185FA5", bg: "#E6F1FB", weeks: [
+      { label: "Week 1", tasks: ["HTML","CSS","JavaScript basics","Responsive design"] },
+      { label: "Week 2", tasks: ["Advanced JavaScript","React fundamentals","Components","State management"] },
+      { label: "Week 3", tasks: ["API integration","Authentication","UI/UX implementation","Deployment"] },
+      { label: "Week 4", tasks: ["Portfolio website","Full project build","Testing","Client ready project"] }
+    ]},
+    { title: "Ads Marketing", icon: "ti-speakerphone", color: "#993556", bg: "#FBEAF0", weeks: [
+      { label: "Week 1", tasks: ["Marketing fundamentals","Audience research","Competitor analysis","Ad copywriting"] },
+      { label: "Week 2", tasks: ["Meta Ads Manager","Campaign setup","Lead generation","Retargeting"] },
+      { label: "Week 3", tasks: ["Analytics tracking","A/B testing","Conversion optimization","Budget management"] },
+      { label: "Week 4", tasks: ["Live campaign","Performance report","Client strategy","Case study"] }
+    ]},
+    { title: "Graphic Design", icon: "ti-palette", color: "#534AB7", bg: "#EEEDFE", weeks: [
+      { label: "Week 1", tasks: ["Canva mastery","Design principles","Typography","Color theory"] },
+      { label: "Week 2", tasks: ["Social media design","Branding basics","Poster design","Creative layouts"] },
+      { label: "Week 3", tasks: ["Logo design","Marketing creatives","Ad design","Visual identity"] },
+      { label: "Week 4", tasks: ["Brand kit","Portfolio creation","Client project","Final presentation"] }
+    ]}
+  ],
+  deepak: [
+    { title: "Video Editing", icon: "ti-video", color: "#993C1D", bg: "#FAECE7", weeks: [
+      { label: "Week 1", tasks: ["Premiere Pro basics","Cuts & trimming","Audio editing","Transitions"] },
+      { label: "Week 2", tasks: ["Motion graphics","Effects","Color correction","Short form editing"] },
+      { label: "Week 3", tasks: ["Storytelling","Commercial editing","Advanced workflow","Sound design"] },
+      { label: "Week 4", tasks: ["Client project","Portfolio video","Final edit review","Delivery workflow"] }
+    ]},
+    { title: "Content Creation", icon: "ti-camera", color: "#854F0B", bg: "#FAEEDA", weeks: [
+      { label: "Week 1", tasks: ["Camera basics","Framing","Lighting","Shot types"] },
+      { label: "Week 2", tasks: ["Script writing","Storyboarding","Content planning","Communication skills"] },
+      { label: "Week 3", tasks: ["Reels production","Client content strategy","On-site shooting","Editing coordination"] },
+      { label: "Week 4", tasks: ["Real client shoot","Campaign content","Portfolio creation","Final project"] }
+    ]},
+    { title: "Business Analytics", icon: "ti-chart-bar", color: "#3B6D11", bg: "#EAF3DE", weeks: [
+      { label: "Week 1", tasks: ["Sales fundamentals","CRM basics","Lead tracking","Customer journey"] },
+      { label: "Week 2", tasks: ["KPI tracking","Sales funnel","Data collection","Reporting"] },
+      { label: "Week 3", tasks: ["Dashboard building","Revenue analysis","Conversion metrics","Business insights"] },
+      { label: "Week 4", tasks: ["Growth report","Sales strategy","Performance analysis","Final business case study"] }
+    ]}
+  ]
+};
+
+const state = {};
+let startDay = null;
+
+function key(person, si, wi, ti) { return `${person}__${si}__${wi}__${ti}`; }
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('agencyDash30');
+    if (s) Object.assign(state, JSON.parse(s));
+    const sd = localStorage.getItem('agencyStart30');
+    if (sd) startDay = parseInt(sd);
+  } catch(e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem('agencyDash30', JSON.stringify(state)); } catch(e) {}
+}
+
+function setStart() {
+  if (!startDay) {
+    startDay = Date.now();
+    try { localStorage.setItem('agencyStart30', startDay); } catch(e) {}
+  }
+}
+
+function calcCountdown() {
+  if (!startDay) return 30;
+  const elapsed = Math.floor((Date.now() - startDay) / (1000 * 60 * 60 * 24));
+  return Math.max(0, 30 - elapsed);
+}
+
+function countCompleted(person, si) {
+  const skill = SKILLS[person][si];
+  let done = 0, total = 0;
+  skill.weeks.forEach((w, wi) => w.tasks.forEach((t, ti) => { total++; if (state[key(person, si, wi, ti)]) done++; }));
+  return { done, total };
+}
+
+function weekDone(wi) {
+  let done = 0, total = 0;
+  ['prasanna','deepak'].forEach(p => SKILLS[p].forEach((_, si) => {
+    SKILLS[p][si].weeks[wi].tasks.forEach((t, ti) => { total++; if (state[key(p, si, wi, ti)]) done++; });
+  }));
+  return { done, total };
+}
+
+function renderCard(person, si) {
+  const skill = SKILLS[person][si];
+  const { done, total } = countCompleted(person, si);
+  const pct = Math.round(done / total * 100);
+  const card = document.getElementById(`card-${person}-${si}`);
+  if (!card) return;
+  card.querySelector('.skill-count').textContent = `${done}/${total} tasks completed`;
+  card.querySelector('.progress-bar-fill').style.width = pct + '%';
+  skill.weeks.forEach((w, wi) => {
+    w.tasks.forEach((t, ti) => {
+      const k = key(person, si, wi, ti);
+      const cb = card.querySelector(`[data-key="${k}"] .task-cb`);
+      const tx = card.querySelector(`[data-key="${k}"] .task-text`);
+      if (!cb || !tx) return;
+      if (state[k]) {
+        cb.style.background = skill.color;
+        cb.style.borderColor = skill.color;
+        cb.innerHTML = '<i class="ti ti-check" style="font-size:9px;color:#fff"></i>';
+        tx.classList.add('done');
+      } else {
+        cb.style.background = '';
+        cb.style.borderColor = '';
+        cb.innerHTML = '';
+        tx.classList.remove('done');
+      }
+    });
+  });
+}
+
+function updateMaster() {
+  let totalDone = 0;
+  ['prasanna','deepak'].forEach(p => SKILLS[p].forEach((_, si) => { totalDone += countCompleted(p, si).done; }));
+  const pct = Math.round(totalDone / 96 * 100);
+  document.getElementById('m-done').textContent = totalDone;
+  document.getElementById('m-rem').textContent = 96 - totalDone;
+  document.getElementById('m-score').textContent = pct + '%';
+  document.getElementById('readiness-bar').style.width = pct + '%';
+  document.getElementById('readiness-pct').textContent = pct + '%';
+  document.getElementById('countdown-val').textContent = calcCountdown() + ' days remaining';
+
+  [0,1,2,3].forEach(wi => {
+    const { done, total } = weekDone(wi);
+    const wpct = Math.round(done / total * 100);
+    const n = wi + 1;
+    document.getElementById('wp' + n).textContent = wpct + '%';
+    document.getElementById('wpb' + n).style.width = wpct + '%';
+  });
+}
+
+function buildCards(person, containerId) {
+  const container = document.getElementById(containerId);
+  SKILLS[person].forEach((skill, si) => {
+    const card = document.createElement('div');
+    card.className = 'skill-card';
+    card.id = `card-${person}-${si}`;
+
+    let weeksHtml = '';
+    skill.weeks.forEach((w, wi) => {
+      weeksHtml += `<div class="week-block"><div class="week-label">${w.label}</div>`;
+      w.tasks.forEach((t, ti) => {
+        const k = key(person, si, wi, ti);
+        weeksHtml += `<div class="task-item" data-key="${k}" role="checkbox" aria-checked="false" tabindex="0">
+          <div class="task-cb"></div><span class="task-text">${t}</span></div>`;
+      });
+      weeksHtml += '</div>';
+    });
+
+    card.innerHTML = `
+      <div class="skill-title">
+        <i class="ti ${skill.icon}" style="color:${skill.color};font-size:15px"></i>${skill.title}
+      </div>
+      <div class="skill-count">0/16 tasks completed</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="background:${skill.color};width:0%"></div>
+      </div>
+      ${weeksHtml}`;
+
+    container.appendChild(card);
+
+    card.addEventListener('click', e => {
+      const item = e.target.closest('.task-item');
+      if (!item) return;
+      const k = item.dataset.key;
+      setStart();
+      state[k] = !state[k];
+      item.setAttribute('aria-checked', state[k]);
+      saveState();
+      renderCard(person, si);
+      updateMaster();
+    });
+
+    card.addEventListener('keydown', e => {
+      if ((e.key === ' ' || e.key === 'Enter') && e.target.classList.contains('task-item')) {
+        e.preventDefault();
+        e.target.click();
+      }
+    });
+  });
+}
+
+loadState();
+buildCards('prasanna', 'prasanna-cards');
+buildCards('deepak', 'deepak-cards');
+['prasanna','deepak'].forEach(p => SKILLS[p].forEach((_, si) => renderCard(p, si)));
+updateMaster();
+</script>
+</body>
+</html>
